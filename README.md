@@ -1,5 +1,7 @@
 # Cadastro PetShop
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 Programa para organizar o cadastro de donos e pets de um pet shop.
 
 Status: projeto de estudo, para uso local.
@@ -34,3 +36,7 @@ Entre com seu usuário e senha. Cadastre um dono fictício, por exemplo "Maria E
 ## Contribuição
 
 Sugestões e relatos de problema são bem-vindos nas issues.
+
+## Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
