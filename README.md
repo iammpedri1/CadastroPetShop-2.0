@@ -2,6 +2,8 @@
 
 Programa para organizar o cadastro de donos e pets de um pet shop.
 
+Status: projeto de estudo, para uso local.
+
 ## Funcionalidades
 
 - Login com usuário e senha.
@@ -10,13 +12,25 @@ Programa para organizar o cadastro de donos e pets de um pet shop.
 - Foto do pet só para pré-visualização na tela, sem ficar salva.
 - Relatórios de pets por dono e por espécie.
 
-## Como executar
+## Pré-requisitos
 
-Precisa de um computador com Windows. A estrutura local onde os dados ficam guardados e um usuário de login já precisam existir na máquina, porque o projeto não traz a parte que cria isso.
+- Windows.
+- .NET 10 SDK.
+- MySQL local, com a estrutura de tabelas e um usuário de login já criados. O repositório não traz essa criação pronta.
+- Os dados de acesso no código podem precisar de ajuste para a sua máquina. Não publique senhas reais.
+
+## Como executar
 
 ```bash
 git clone https://github.com/iammpedri1/CadastroPetShop-2.0.git
 cd CadastroPetShop-2.0
+dotnet run --project CadastroPetShop/CadastroPetShop.csproj
 ```
 
-Confira os dados de acesso conforme a sua máquina e não publique senhas reais. Depois, abra o programa e entre com seu usuário e senha.
+## Uso
+
+Entre com seu usuário e senha. Cadastre um dono fictício, por exemplo "Maria Exemplo", e depois o pet "Rex" ligado a ela. Para encontrar o cadastro depois, busque pelo nome do pet ou do dono.
+
+## Contribuição
+
+Sugestões e relatos de problema são bem-vindos nas issues.
