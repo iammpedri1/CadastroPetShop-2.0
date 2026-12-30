@@ -13,6 +13,7 @@ namespace CadastroPetShop
 
         public crudMENU()
         {
+            InitializeComponent();
         }
 
         private void btnPets_Click(object? sender, EventArgs e)

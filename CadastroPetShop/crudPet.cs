@@ -36,7 +36,8 @@ namespace CadastroPetShop
         {
             using var conexao = new MySqlConnection(Conexao.StringConexao);
             var dt = new DataTable();
-            new MySqlDataAdapter(sql, conexao).Fill(dt);
+            using var adaptador = new MySqlDataAdapter(sql, conexao);
+            adaptador.Fill(dt);
             return dt;
         }
 
@@ -53,9 +54,6 @@ namespace CadastroPetShop
             {
                 MessageBox.Show($"Erro ao carregar os donos:\n{ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
-        private void pnlVacina_Paint(object? sender, PaintEventArgs e)
-        {
         }
         private void CarregarPets(string filtro = "")
         {
@@ -204,9 +202,6 @@ namespace CadastroPetShop
             }
             catch (Exception ex) { MessageBox.Show($"Não foi possível excluir o PET:\n{ex.Message}", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error); }
         }
-        private void lblTitulo_Click(object? sender, EventArgs e)
-        {
-        }
         private void DgvPets_CellClick(object? sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0 || dgvPets.Rows[e.RowIndex].Cells["ID"].Value == null) return;
@@ -267,27 +262,9 @@ namespace CadastroPetShop
             path.AddArc(w - d, 0, d, d, 270, 90);
             path.AddArc(w - d, h - d, d, d, 0, 90);
             path.AddArc(0, h - d, d, d, 90, 90);
-            e.Graphics.DrawPath(new Pen(Color.FromArgb(215, 225, 235)), path);
+            using var caneta = new Pen(Color.FromArgb(215, 225, 235));
+            e.Graphics.DrawPath(caneta, path);
         }
 
-        private void cmbEspecie_SelectedIndexChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtTelefone_TextChanged(object sender, EventArgs e)
-        {
-
-        }
-
-        private void btnSalvar_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void txtEmail_TextChanged(object sender, EventArgs e)
-        {
-
-        }
     }
 }

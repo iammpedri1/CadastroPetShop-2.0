@@ -174,7 +174,6 @@ namespace CadastroPetShop
             txtTelefone.Size = new Size(170, 24);
             txtTelefone.TabIndex = 5;
             txtTelefone.Text = "automático";
-            txtTelefone.TextChanged += txtTelefone_TextChanged;
             // 
             // lblEmail
             // 
@@ -196,7 +195,6 @@ namespace CadastroPetShop
             txtEmail.Size = new Size(185, 24);
             txtEmail.TabIndex = 7;
             txtEmail.Text = "automático";
-            txtEmail.TextChanged += txtEmail_TextChanged;
             // 
             // lblIdade
             // 
@@ -296,7 +294,6 @@ namespace CadastroPetShop
             pnlVacina.Name = "pnlVacina";
             pnlVacina.Size = new Size(140, 28);
             pnlVacina.TabIndex = 15;
-            pnlVacina.Paint += pnlVacina_Paint;
             // 
             // rbVacinaSim
             // 
@@ -340,7 +337,6 @@ namespace CadastroPetShop
             cmbEspecie.Name = "cmbEspecie";
             cmbEspecie.Size = new Size(140, 25);
             cmbEspecie.TabIndex = 17;
-            cmbEspecie.SelectedIndexChanged += cmbEspecie_SelectedIndexChanged;
             // 
             // lblCor
             // 
@@ -451,7 +447,6 @@ namespace CadastroPetShop
             btnSalvar.TabIndex = 26;
             btnSalvar.Text = "SALVAR";
             btnSalvar.UseVisualStyleBackColor = false;
-            btnSalvar.Click += btnSalvar_Click;
             // 
             // btnAlterar
             // 
