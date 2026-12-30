@@ -14,15 +14,13 @@ namespace CadastroPetShop
             InitializeComponent();
         }
 
-        private void Form1_Load(object? sender, EventArgs e)
+        private void FormLogin_Load(object? sender, EventArgs e)
         {
             txtSenha.UseSystemPasswordChar = true;
 
             pictureBox4.Image = Properties.Resources.fechar_o_olho;
             pictureBox4.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox4.Cursor = Cursors.Hand;
-            pictureBox4.Click -= pictureBox4_Click;
-            pictureBox4.Click += pictureBox4_Click;
             pictureBox4.BringToFront();
 
             AcceptButton = btn_login;
@@ -51,7 +49,19 @@ namespace CadastroPetShop
                 return;
             }
 
-            if (Autenticacao.Validar(usuario, senha))
+            bool loginValido;
+            try
+            {
+                loginValido = Autenticacao.Validar(usuario, senha);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"Erro ao conectar no banco de dados:\n{ex.Message}", "Erro",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (loginValido)
             {
                 UsuarioAutenticado = usuario;
                 DialogResult = DialogResult.OK;

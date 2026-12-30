@@ -21,8 +21,20 @@ namespace CadastroPetShop
                     var resultado = cmd.ExecuteScalar();
                     var senhaHash = Convert.ToString(resultado)?.Trim();
 
-                    return !string.IsNullOrWhiteSpace(senhaHash)
-                        && BCrypt.Net.BCrypt.Verify(senha, senhaHash);
+                    if (string.IsNullOrWhiteSpace(senhaHash))
+                    {
+                        return false;
+                    }
+
+                    try
+                    {
+                        return BCrypt.Net.BCrypt.Verify(senha, senhaHash);
+                    }
+                    catch (Exception)
+                    {
+                        // Hash salvo em formato inválido não é uma senha válida.
+                        return false;
+                    }
                 }
             }
         }
