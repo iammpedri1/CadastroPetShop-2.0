@@ -65,6 +65,14 @@ namespace CadastroPetShop
                 return;
             }
 
+            string email = txtEmail.Text.Trim();
+            if (email.Length > 0 && (!email.Contains('@') || !email.Contains('.')))
+            {
+                MessageBox.Show("Informe um e-mail válido.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtEmail.Focus();
+                return;
+            }
+
             if (!txtEndereco.MaskCompleted)
             {
                 MessageBox.Show("Informe um CEP com 8 dígitos.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -72,9 +80,26 @@ namespace CadastroPetShop
                 return;
             }
 
-            if (!await CepExisteAsync(txtEndereco.Text))
-                return;
+            btnSalvar.Enabled = btnAlterar.Enabled = false;
+            try
+            {
+                if (!await CepExisteAsync(txtEndereco.Text))
+                {
+                    MessageBox.Show("CEP não encontrado. Confira o CEP e a conexão com a internet.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    txtEndereco.Focus();
+                    return;
+                }
 
+                SalvarNoBanco(alteracao);
+            }
+            finally
+            {
+                btnSalvar.Enabled = btnAlterar.Enabled = true;
+            }
+        }
+
+        private void SalvarNoBanco(bool alteracao)
+        {
             string sql = alteracao
                 ? "UPDATE donos SET cpf = @cpf, nome = @nome, telefone = @telefone, email = @email, endereco = @endereco WHERE id_dono = @id"
                 : "INSERT INTO donos (cpf, nome, telefone, email, endereco) VALUES (@cpf, @nome, @telefone, @email, @endereco)";
@@ -106,23 +131,27 @@ namespace CadastroPetShop
 
         private async Task<bool> CepExisteAsync(string cep)
         {
+            // O ViaCEP espera só os 8 dígitos, sem o hífen da máscara.
+            string cepLimpo = new string(cep.Where(char.IsDigit).ToArray());
+
             try
             {
-                using HttpResponseMessage resposta = await httpClient.GetAsync($"https://viacep.com.br/ws/{cep}/json/");
+                using HttpResponseMessage resposta = await httpClient.GetAsync($"https://viacep.com.br/ws/{cepLimpo}/json/");
                 resposta.EnsureSuccessStatusCode();
                 using JsonDocument dados = JsonDocument.Parse(await resposta.Content.ReadAsStringAsync());
-                return !dados.RootElement.TryGetProperty("erro", out JsonElement erro) || !erro.GetBoolean();
+
+                // CEP inexistente volta como { "erro": "true" } (texto, não booleano).
+                if (!dados.RootElement.TryGetProperty("erro", out JsonElement erro))
+                {
+                    return true;
+                }
+
+                return erro.ValueKind != JsonValueKind.True
+                    && !(erro.ValueKind == JsonValueKind.String && erro.GetString() == "true");
             }
-            catch (HttpRequestException)
+            catch (Exception)
             {
-                return false;
-            }
-            catch (TaskCanceledException)
-            {
-                return false;
-            }
-            catch (JsonException)
-            {
+                // Sem internet, tempo esgotado ou resposta inesperada: não salva.
                 return false;
             }
         }
@@ -183,7 +212,8 @@ namespace CadastroPetShop
             txtCpf.Text = linha.Cells["CPF"].Value?.ToString();
             txtNome.Text = linha.Cells["Nome"].Value?.ToString();
             string telefone = linha.Cells["Telefone"].Value?.ToString() ?? "";
-            txtTelefone.Mask = telefone.Length == 10 ? "(00) 0000-0000" : "(00) 00000-0000";
+            int digitosTelefone = telefone.Count(char.IsDigit);
+            txtTelefone.Mask = digitosTelefone <= 10 ? "(00) 0000-0000" : "(00) 90000-0000";
             txtTelefone.Text = telefone;
             txtEmail.Text = linha.Cells["Email"].Value?.ToString();
             txtEndereco.Text = linha.Cells["CEP"].Value?.ToString();
