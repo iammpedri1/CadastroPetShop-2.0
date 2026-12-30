@@ -1,10 +1,8 @@
 # Cadastro PetShop
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
 Programa para organizar o cadastro de donos e pets de um pet shop.
 
-Status: projeto de estudo, para uso local.
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Funcionalidades
 
@@ -31,11 +29,7 @@ dotnet run --project CadastroPetShop/CadastroPetShop.csproj
 
 ## Uso
 
-Entre com seu usuário e senha. Cadastre um dono fictício, por exemplo "Maria Exemplo", e depois o pet "Rex" ligado a ela. Para encontrar o cadastro depois, busque pelo nome do pet ou do dono.
-
-## Contribuição
-
-Sugestões e relatos de problema são bem-vindos nas issues.
+Com a dona fictícia "Maria Exemplo" cadastrada e o pet "Rex" ligado a ela, a busca por "Rex" encontra o cadastro dos dois.
 
 ## Licença
 
