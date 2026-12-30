@@ -1,18 +1,22 @@
 # Cadastro PetShop
 
-Programa para computador que ajuda a organizar o cadastro de donos e pets de um pet shop. Os dados ficam salvos em um banco de dados local, na própria máquina.
+Programa para organizar o cadastro de donos e pets de um pet shop.
 
-## O que ele faz
+## Funcionalidades
 
-- Tela de login com usuário e senha.
-- Cadastro de donos, com nome, CPF, telefone, e-mail e CEP, conferindo o CEP antes de salvar. Também dá para alterar e excluir.
-- Cadastro de pets ligados ao dono, com informações como idade, porte, espécie, raça, vacina contra raiva e castração. Dá para buscar pelo nome do pet ou do dono e escolher uma foto só para ver na tela — a foto não fica salva.
-- Relatórios com os pets de cada dono e com a quantidade de pets por espécie.
+- Login com usuário e senha.
+- Cadastro de donos, com conferência do CEP antes de salvar.
+- Cadastro de pets ligados ao dono, com busca pelo nome do pet ou do dono.
+- Foto do pet só para pré-visualização na tela, sem ficar salva.
+- Relatórios de pets por dono e por espécie.
 
-## Como rodar
+## Como executar
 
-Você precisa de um computador com Windows e do banco de dados local já configurado na máquina.
+Precisa de um computador com Windows. A estrutura local onde os dados ficam guardados e um usuário de login já precisam existir na máquina, porque o projeto não traz a parte que cria isso.
 
-Antes de abrir o programa, o lugar onde os dados ficam guardados e um usuário para fazer login já precisam existir, porque este projeto não traz a parte que cria isso.
+```bash
+git clone https://github.com/iammpedri1/CadastroPetShop-2.0.git
+cd CadastroPetShop-2.0
+```
 
-Confira se os dados de acesso ao banco estão de acordo com a sua máquina e não publique senhas reais. Depois é só abrir o programa e entrar com seu usuário e senha.
+Confira os dados de acesso conforme a sua máquina e não publique senhas reais. Depois, abra o programa e entre com seu usuário e senha.
