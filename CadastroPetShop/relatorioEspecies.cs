@@ -8,7 +8,6 @@ namespace CadastroPetShop
 {
     public class relatorioEspecies : Form
     {
-        private readonly string connStr = "Server=localhost;Database=petshop_tecnico;Uid=root;Pwd=;";
         private readonly DataGridView dgvEspecies = new DataGridView();
 
         public relatorioEspecies()
@@ -32,7 +31,7 @@ namespace CadastroPetShop
         {
             try
             {
-                using MySqlConnection conexao = new MySqlConnection(connStr);
+                using MySqlConnection conexao = new MySqlConnection(Conexao.StringConexao);
                 using MySqlDataAdapter adaptador = new MySqlDataAdapter(
                     @"SELECT especie AS Espécie, COUNT(*) AS Quantidade
                       FROM pets

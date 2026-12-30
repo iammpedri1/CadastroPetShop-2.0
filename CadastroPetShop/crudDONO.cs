@@ -10,7 +10,6 @@ namespace CadastroPetShop
 {
     public partial class crudDONO : Form
     {
-        private readonly string connStr = "Server=localhost;Database=petshop_tecnico;Uid=root;Pwd=;";
         private static readonly HttpClient httpClient = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
         private int idDonoSelecionado = 0;
 
@@ -29,7 +28,7 @@ namespace CadastroPetShop
         {
             try
             {
-                using MySqlConnection conexao = new MySqlConnection(connStr);
+                using MySqlConnection conexao = new MySqlConnection(Conexao.StringConexao);
                 using MySqlDataAdapter adaptador = new MySqlDataAdapter(
                     "SELECT id_dono AS ID, cpf AS CPF, nome AS Nome, telefone AS Telefone, email AS Email, endereco AS CEP FROM donos",
                     conexao);
@@ -82,7 +81,7 @@ namespace CadastroPetShop
 
             try
             {
-                using MySqlConnection conexao = new MySqlConnection(connStr);
+                using MySqlConnection conexao = new MySqlConnection(Conexao.StringConexao);
                 using MySqlCommand comando = new MySqlCommand(sql, conexao);
                 comando.Parameters.AddWithValue("@cpf", txtCpf.Text.Trim());
                 comando.Parameters.AddWithValue("@nome", txtNome.Text.Trim());
@@ -149,7 +148,7 @@ namespace CadastroPetShop
 
             try
             {
-                using MySqlConnection conexao = new MySqlConnection(connStr);
+                using MySqlConnection conexao = new MySqlConnection(Conexao.StringConexao);
                 using MySqlCommand comando = new MySqlCommand(
                     "DELETE FROM donos WHERE id_dono = @id", conexao);
 

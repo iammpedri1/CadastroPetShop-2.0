@@ -17,7 +17,7 @@ Programa para organizar o cadastro de donos e pets de um pet shop.
 - Windows.
 - .NET 10 SDK.
 - MySQL local, com a estrutura de tabelas e um usuário de login já criados. O repositório não traz essa criação pronta.
-- Os dados de acesso no código podem precisar de ajuste para a sua máquina. Não publique senhas reais.
+- Os dados de acesso ficam em `CadastroPetShop/Properties/Conexao.cs` e podem precisar de ajuste para a sua máquina. Não publique senhas reais.
 
 ## Como executar
 

@@ -8,7 +8,6 @@ namespace CadastroPetShop
 {
     public class relatorioPetsDono : Form
     {
-        private readonly string connStr = "Server=localhost;Database=petshop_tecnico;Uid=root;Pwd=;";
         private readonly ComboBox cmbDono = new ComboBox();
         private readonly Button btnGerar = new Button();
         private readonly DataGridView dgvPets = new DataGridView();
@@ -54,7 +53,7 @@ namespace CadastroPetShop
         {
             try
             {
-                using MySqlConnection conexao = new MySqlConnection(connStr);
+                using MySqlConnection conexao = new MySqlConnection(Conexao.StringConexao);
                 using MySqlDataAdapter adaptador = new MySqlDataAdapter(
                     "SELECT id_dono, nome FROM donos ORDER BY nome", conexao);
                 DataTable tabela = new DataTable();
@@ -81,7 +80,7 @@ namespace CadastroPetShop
 
             try
             {
-                using MySqlConnection conexao = new MySqlConnection(connStr);
+                using MySqlConnection conexao = new MySqlConnection(Conexao.StringConexao);
                 using MySqlCommand comando = new MySqlCommand(
                     @"SELECT p.id_pet AS ID, p.nome AS PET, p.especie AS Espécie,
                              p.idade AS Idade, p.porte AS Porte, p.sexo AS Sexo

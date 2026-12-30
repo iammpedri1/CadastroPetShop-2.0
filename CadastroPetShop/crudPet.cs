@@ -9,7 +9,6 @@ namespace CadastroPetShop
 {
     public partial class crudPet : Form
     {
-        private readonly string connStr = "Server=localhost;Database=petshop_tecnico;Uid=root;Pwd=;";
         private int idPetSelecionado = 0;
         private Image? fotoPetSelecionada;
 
@@ -35,7 +34,7 @@ namespace CadastroPetShop
 
         private DataTable BuscarTabela(string sql)
         {
-            using var conexao = new MySqlConnection(connStr);
+            using var conexao = new MySqlConnection(Conexao.StringConexao);
             var dt = new DataTable();
             new MySqlDataAdapter(sql, conexao).Fill(dt);
             return dt;
@@ -71,7 +70,7 @@ namespace CadastroPetShop
 
             try
             {
-                using var conexao = new MySqlConnection(connStr);
+                using var conexao = new MySqlConnection(Conexao.StringConexao);
                 using var comando = new MySqlCommand(sql, conexao);
                 comando.Parameters.AddWithValue("@filtro", $"%{filtro}%");
                 using var adaptador = new MySqlDataAdapter(comando);
@@ -113,7 +112,7 @@ namespace CadastroPetShop
 
             try
             {
-                using var conexao = new MySqlConnection(connStr);
+                using var conexao = new MySqlConnection(Conexao.StringConexao);
                 using var cmd = new MySqlCommand(sql, conexao);
                 conexao.Open();
 
@@ -145,7 +144,7 @@ namespace CadastroPetShop
 
             try
             {
-                using var conn = new MySqlConnection(connStr);
+                using var conn = new MySqlConnection(Conexao.StringConexao);
                 using var cmd = new MySqlCommand("DELETE FROM pets WHERE id_pet = @id", conn);
                 conn.Open();
                 cmd.Parameters.AddWithValue("@id", idPetSelecionado);
