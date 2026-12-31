@@ -24,7 +24,7 @@ dotnet run --project CadastroPetShop/CadastroPetShop.csproj
 
 ## Uso
 
-Buscando por "Rex", aparece o cadastro dele e o da dona, "Maria Exemplo".
+Maria Silva é a dona do Rex: a busca por "Rex" mostra o pet junto do cadastro dela.
 
 ## Licença
 
